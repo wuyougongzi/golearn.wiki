@@ -19,5 +19,28 @@
         return fmt.Sprintf("%d - %s", e.arg, e.prob)  
     } 
 
+## 6 go cannel使用
+是用于goroutine之间的通信的通用类型，使用时必须指定其数据类型，主要有无缓冲区channel和有缓冲区大小两种。
+使用方式如下： msg := make(chan string,2)  msg是一个string数据类型的chan且缓冲区大小为2，duxiechan中的数据时使用<-
+data <- msg 表示读msg的中的数据到data里面， msg <- data表示将data的数据写到msg中 
+
+## 7 go select
+select ，case的类似于switch， case的用法，但是select的仅限于选择chan类型数据
+
+## 8 go sort
+go 语言提供的sort排序接口，import "sort" 包即可引用sort进行排序，比如sort.StringsAreSortedf(strArr),对字符串类型数组排序。
+sort.IntsAreSorted（intArr），对整型类型数组排序，还有其他接口查看go源码查找
+go sort扩展，强调自定义go sort排序的数组需要是一个自定义数据类型，并且该类型实现 Len()（数组长度），Less（）（自定义数据类型小于号规则）， Swap(i,j int) 提供下标为i，j的数组中数据的交换函数。
+
+## 9 go panic和defer
+一些用于处理错误函数和关键字。具体用法查看相关代码。
+
+## 10 go 其他一些库简单介绍
+go 提供强大的函数库，简单介绍sha1-hash加密，go base64编码及解码。go url标准解析库。
+
 #代码示例说明
 以上记得内容基本上是根据自己的理解记得一些初学时遇到的问题，另外初学阶段示例代码大多来自 https://gobyexample.com/
+
+初学阶段，也是第一阶段，了解基本的语法和一些简单的使用库。然后可以动手，写一些简单的程序。
+进入下一阶段，熟悉基本上语法，动手实现一些基本的数据结构类型。
+
